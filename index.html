@@ -404,6 +404,9 @@
   .pf-gal img{width:100%;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
   @media (min-width:640px){.pf-gal{grid-template-columns:repeat(4,1fr)}}
   .pf-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+  .pf-video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .pf-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .pf-video[hidden]{display:none}
   .chipbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;
     border-radius:999px;border:1px solid #2c4258;text-decoration:none;
     font-weight:700;font-size:.9rem;background:var(--bg2);color:var(--ink)}
@@ -666,6 +669,8 @@
         <ul class="pf-known" id="pfKnown"></ul>
         <h3 class="pf-h">Gallery</h3>
         <div class="pf-gal" id="pfGal"></div>
+        <h3 class="pf-h" id="pfVideoH" hidden>Watch / Listen</h3>
+        <div class="pf-video" id="pfVideo" hidden></div>
         <h3 class="pf-h">Follow &amp; Watch</h3>
         <div class="pf-actions" id="pfActions"></div>
         <div class="pf-share" id="pfShare">
@@ -1005,6 +1010,7 @@
         {src: ASSETS.galMag2,  alt: 'Magizhan Santhors in a navy floral shirt against a plain wall'},
         {src: ASSETS.galMag3,  alt: 'Magizhan Santhors seated in his music studio, with keyboard and monitors'}
       ],
+      video: {id: 'vkO1vx0VCQ0', title: 'Raja Gopuram'},
       socials: [
         {label: '▶ Watch on YouTube', href: 'https://www.youtube.com/watch?v=vkO1vx0VCQ0', primary: true},
         {label: 'Instagram — @imagizhan ↗', href: 'https://www.instagram.com/imagizhan'}
@@ -1033,6 +1039,7 @@
         {src: ASSETS.galCv2, alt: 'CV Laksh singing into a microphone on stage'},
         {src: ASSETS.galCv3, alt: 'CV Laksh performing live on stage'}
       ],
+      video: {id: 'WaTI33Ip3ko', title: 'Life Story'},
       socials: [
         {label: '▶ Watch on YouTube', href: 'https://www.youtube.com/watch?v=WaTI33Ip3ko', primary: true},
         {label: 'Instagram — @cv_laksh ↗', href: 'https://www.instagram.com/cv_laksh'},
@@ -1087,6 +1094,7 @@
         {src: ASSETS.galSeb2, alt: 'Sebastin Ajith in a digital-art portrait, smiling in a black shirt'},
         {src: ASSETS.cutSeb,  alt: 'Sebastin Ajith cut-out portrait'}
       ],
+      video: {id: 'CGl0yAqk8Oo', title: 'Kaadhal Pesa Uravu — Song'},
       socials: [
         {label: '▶ Watch — Tissue Paper (Trailer)', href: 'https://www.youtube.com/watch?v=JE0-1xGC4yY', primary: true},
         {label: 'Instagram — @arsh_adhik_tattoo ↗', href: 'https://www.instagram.com/arsh_adhik_tattoo'},
@@ -1148,6 +1156,7 @@
         {src: ASSETS.galVaah2, alt: 'Vaaheesan Rasaiya performing on stage with a microphone amid concert smoke'},
         {src: ASSETS.galVaah3, alt: 'Vaaheesan Rasaiya in a maroon shirt and veshti for Thai Pongal, with sugarcane and a pongal pot'}
       ],
+      video: {id: 'RTCXgotl5WQ', title: 'Kaakum Vadivel (Official Video)'},
       socials: [
         {label: '▶ Watch — Kaakum Vadivel (Official Video)', href: 'https://youtu.be/RTCXgotl5WQ', primary: true},
         {label: 'Instagram — @vaaheesan_rasaiya ↗', href: 'https://www.instagram.com/vaaheesan_rasaiya'},
@@ -1180,6 +1189,7 @@
         {src: ASSETS.galRatty2, alt: 'Ratty Adhiththan in sunglasses and a white shirt against a stone wall'},
         {src: ASSETS.galRatty3, alt: 'Ratty Adhiththan in the back seat of a vintage car — the “Mila” single cover'}
       ],
+      video: {id: 'mppFF3enAxE', title: 'Rangale (Official Video)'},
       socials: [
         {label: '▶ Watch — Rangale (Official Video)', href: 'https://youtu.be/mppFF3enAxE', primary: true},
         {label: 'Instagram — @ratty_adhiththan ↗', href: 'https://www.instagram.com/ratty_adhiththan'},
@@ -1330,6 +1340,8 @@
   var pfStory = document.getElementById('pfStory');
   var pfKnown = document.getElementById('pfKnown');
   var pfGal = document.getElementById('pfGal');
+  var pfVideo = document.getElementById('pfVideo');
+  var pfVideoH = document.getElementById('pfVideoH');
   var pfActions = document.getElementById('pfActions');
   var closeBtn = document.getElementById('pfClose');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1364,6 +1376,23 @@
       img.loading = 'lazy';
       pfGal.appendChild(img);
     });
+    if (P.video) {
+      pfVideoH.hidden = false;
+      pfVideo.hidden = false;
+      pfVideo.innerHTML = '';
+      var fr = document.createElement('iframe');
+      fr.src = 'https://www.youtube-nocookie.com/embed/' + P.video.id;
+      fr.title = P.name + ' — ' + P.video.title + ' (YouTube video player)';
+      fr.loading = 'lazy';
+      fr.setAttribute('allow', 'accelerometer; encrypted-media; picture-in-picture');
+      fr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      fr.allowFullscreen = true;
+      pfVideo.appendChild(fr);
+    } else {
+      pfVideoH.hidden = true;
+      pfVideo.hidden = true;
+      pfVideo.innerHTML = '';
+    }
     pfActions.innerHTML = '';
     P.socials.forEach(function(s){
       var a = document.createElement('a');
@@ -1390,6 +1419,7 @@
   function closeProfile(){
     if (profile.hidden) return;
     profile.classList.remove('open');
+    pfVideo.innerHTML = '';
     hero.classList.remove('locked');
     document.body.style.overflow = '';
     hideTimer = setTimeout(function(){ profile.hidden = true; hideTimer = null; }, reduced ? 0 : 240);
