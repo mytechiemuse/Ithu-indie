@@ -307,7 +307,7 @@
     -webkit-tap-highlight-color:transparent}
   .tile-ph{position:relative;display:block;width:80px;height:80px;border-radius:12px;
     background-size:cover;background-position:50% 18%;
-    box-shadow:0 12px 30px rgba(0,0,0,.5)}
+    box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .25s ease}
   .ph-mag{background-image:var(--mag)}
   .ph-cv{background-image:var(--cv)}
   .ph-paal{background-image:var(--paal)}
@@ -331,13 +331,18 @@
   .tile-name{display:block;max-width:98px;text-align:center;font-size:.68rem;font-weight:700;
     line-height:1.2;color:var(--muted);letter-spacing:.02em}
   .tile.is-active .tile-name{color:var(--ink)}
+  @media (hover:hover) and (pointer:fine){
+    .tile:hover .tile-ph{transform:scale(1.07)}
+    .tile:hover .tile-ph::after{opacity:1}
+    .tile:hover .tile-name{color:var(--ink)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .tile:hover .tile-ph{transform:none}
+  }
   .profile-link{background:none;border:0;color:var(--amber);font-weight:800;
     letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;
     min-height:40px;padding:8px 14px;cursor:pointer}
   .profile-link:hover{color:var(--amber2)}
-  .tile-num{position:absolute;top:-7px;left:-7px;z-index:2;background:var(--amber);color:#03182b;
-    font-size:.62rem;font-weight:800;line-height:1;padding:3px 6px;border-radius:999px;
-    box-shadow:0 4px 10px rgba(0,0,0,.45);letter-spacing:.04em}
   .pf-topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;
     padding:10px 76px 10px 18px;background:rgba(4,8,16,.88);backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line)}
@@ -407,6 +412,7 @@
   .pf-video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
   .pf-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
   .pf-video[hidden]{display:none}
+  .pf-pre{display:none!important}
   .chipbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;
     border-radius:999px;border:1px solid #2c4258;text-decoration:none;
     font-weight:700;font-size:.9rem;background:var(--bg2);color:var(--ink)}
@@ -571,47 +577,47 @@
         </div>
         <div class="strip" id="strip" role="group" aria-label="Choose an artist">
           <button class="tile is-active" type="button" data-artist="0" aria-pressed="true" aria-label="Show Magizhan Santhors">
-            <span class="tile-ph ph-mag"><span class="tile-num" aria-hidden="true"></span></span>
+            <span class="tile-ph ph-mag"></span>
             <span class="tile-name">Magizhan Santhors</span>
           </button>
           <button class="tile" type="button" data-artist="1" aria-pressed="false" aria-label="Show CV Laksh">
-            <span class="tile-ph ph-cv"><span class="tile-num" aria-hidden="true"></span></span>
+            <span class="tile-ph ph-cv"></span>
             <span class="tile-name">CV Laksh</span>
           </button>
           <button class="tile" type="button" data-artist="2" aria-pressed="false" aria-label="Show Paal Dabba">
-            <span class="tile-ph ph-paal"><span class="tile-num" aria-hidden="true"></span></span>
+            <span class="tile-ph ph-paal"></span>
             <span class="tile-name">Paal Dabba</span>
           </button>
           <button class="tile" type="button" data-artist="3" aria-pressed="false" aria-label="Show Sebastin Ajith">
-            <span class="tile-ph ph-seb"><span class="tile-num" aria-hidden="true"></span></span>
+            <span class="tile-ph ph-seb"></span>
             <span class="tile-name">Sebastin Ajith</span>
           </button>
           <button class="tile" type="button" data-artist="4" aria-pressed="false" aria-label="Show Kelithee">
-            <span class="tile-ph ph-keli"><span class="tile-num" aria-hidden="true"></span></span>
+            <span class="tile-ph ph-keli"></span>
             <span class="tile-name">Kelithee</span>
           </button>
           <button class="tile" type="button" data-artist="5" aria-pressed="false" aria-label="Show Vaaheesan Rasaiya">
-            <span class="tile-ph ph-vaah"><span class="tile-num" aria-hidden="true"></span></span>
+            <span class="tile-ph ph-vaah"></span>
             <span class="tile-name">Vaaheesan Rasaiya</span>
           </button>
           <button class="tile" type="button" data-artist="6" aria-pressed="false" aria-label="Show Ratty Adhiththan">
-            <span class="tile-ph ph-ratty"><span class="tile-num" aria-hidden="true"></span></span>
+            <span class="tile-ph ph-ratty"></span>
             <span class="tile-name">Ratty Adhiththan</span>
           </button>
           <button class="tile" type="button" data-artist="7" aria-pressed="false" aria-label="Show Asal Kolaar">
-            <span class="tile-ph ph-asal"><span class="tile-num" aria-hidden="true"></span></span>
+            <span class="tile-ph ph-asal"></span>
             <span class="tile-name">Asal Kolaar</span>
           </button>
           <button class="tile" type="button" data-artist="8" aria-pressed="false" aria-label="Show Vedan">
-            <span class="tile-ph ph-vedan"><span class="tile-num" aria-hidden="true"></span></span>
+            <span class="tile-ph ph-vedan"></span>
             <span class="tile-name">Vedan</span>
           </button>
           <button class="tile" type="button" data-artist="9" aria-pressed="false" aria-label="Show ofRo">
-            <span class="tile-ph ph-ofro"><span class="tile-num" aria-hidden="true"></span></span>
+            <span class="tile-ph ph-ofro"></span>
             <span class="tile-name">ofRo</span>
           </button>
           <button class="tile" type="button" data-artist="10" aria-pressed="false" aria-label="Show Ken Royson (Durai)">
-            <span class="tile-ph ph-dur"><span class="tile-num" aria-hidden="true"></span></span>
+            <span class="tile-ph ph-dur"></span>
             <span class="tile-name">Ken Royson (Durai)</span>
           </button>
         </div>
@@ -682,6 +688,7 @@
     </div>
     <button class="pf-close" id="pfClose" type="button" aria-label="Close profile">✕</button>
   </div>
+  <div class="pf-pre" id="pfPre" hidden aria-hidden="true"></div>
 
 </section>
 <main class="directory" id="directory">
@@ -938,10 +945,6 @@
       tiles[j].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
   }
-  tiles.forEach(function(t, i){
-    var numEl = t.querySelector('.tile-num');
-    if (numEl) numEl.textContent = ('0' + (i + 1)).slice(-2);
-  });
   tiles.forEach(function(t, i){
     t.addEventListener('click', function(){
       if (!interacted) { interacted = true; strip.classList.add('no-pulse'); }
@@ -1325,6 +1328,62 @@
     }
   ];
   var MAINS = [ASSETS.mainMag, ASSETS.mainCv, ASSETS.mainPaal, ASSETS.mainSeb, ASSETS.mainKeli, ASSETS.mainVaah, ASSETS.mainRatty, ASSETS.mainAsal, ASSETS.mainVedan, ASSETS.mainOfro, ASSETS.mainDur];
+  /* Pre-render every artist's profile content into hidden DOM blocks at load.
+     The language translator only processes nodes that exist in the document
+     when it runs, so keeping profile text in the DOM from the start lets the
+     visitor's chosen language apply inside profiles too; fill() clones the
+     (possibly translated) nodes from these blocks into the overlay. */
+  var pfPre = document.getElementById('pfPre');
+  var pfBlocks = [];
+  PROFILES.forEach(function(P, i){
+    var b = document.createElement('div');
+    b.className = 'pf-block';
+    var num = ('0' + (i + 1)).slice(-2);
+    b.innerHTML =
+      '<p class="pf-num">Artist ' + num + ' · Page ' + (i + 1) + ' of ' + PROFILES.length + '</p>' +
+      '<span class="pf-meta">Artist ' + num + ' — ' + P.name + '</span>' +
+      '<h2 class="pf-name"></h2>' +
+      '<p class="pf-role"></p>' +
+      '<div class="pf-story"></div>' +
+      '<ul class="pf-known"></ul>' +
+      '<div class="pf-gal"></div>' +
+      '<div class="pf-actions"></div>';
+    b.querySelector('.pf-name').textContent = P.name;
+    b.querySelector('.pf-role').textContent = P.role;
+    var st = b.querySelector('.pf-story');
+    P.story.forEach(function(p){
+      var par = document.createElement('p');
+      par.innerHTML = p;
+      st.appendChild(par);
+    });
+    var kn = b.querySelector('.pf-known');
+    P.known.forEach(function(item){
+      var li = document.createElement('li');
+      li.textContent = item;
+      kn.appendChild(li);
+    });
+    var gl = b.querySelector('.pf-gal');
+    P.gallery.forEach(function(g){
+      var img = document.createElement('img');
+      img.src = g.src;
+      img.alt = g.alt;
+      img.loading = 'lazy';
+      gl.appendChild(img);
+    });
+    var ac = b.querySelector('.pf-actions');
+    P.socials.forEach(function(s){
+      var a = document.createElement('a');
+      a.className = 'chipbtn' + (s.primary ? ' amber' : '');
+      a.href = s.href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = s.label;
+      ac.appendChild(a);
+    });
+    pfPre.appendChild(b);
+    pfBlocks.push(b);
+  });
+
 
   var hero = document.getElementById('hero');
   var profile = document.getElementById('profile');
@@ -1352,30 +1411,22 @@
     var i = t ? parseInt(t.getAttribute('data-artist'), 10) : 0;
     return (i >= 0 && i < PROFILES.length) ? i : 0;
   }
+  function cloneInto(src, dst){
+    dst.innerHTML = '';
+    Array.prototype.slice.call(src.childNodes).forEach(function(n){ dst.appendChild(n.cloneNode(true)); });
+  }
   function fill(i){
     var P = PROFILES[i];
+    var B = pfBlocks[i];
     pfMain.src = MAINS[i];
     pfMain.alt = P.mainAlt;
-    pfName.textContent = P.name;
-    var num = ('0' + (i + 1)).slice(-2);
-    if (pfNum) pfNum.textContent = 'Artist ' + num + ' · Page ' + (i + 1) + ' of ' + PROFILES.length;
-    if (pfBarMeta) pfBarMeta.textContent = 'Artist ' + num + ' — ' + P.name;
-    pfRole.textContent = P.role;
-    pfStory.innerHTML = P.story.map(function(p){ return '<p>' + p + '</p>'; }).join('');
-    pfKnown.innerHTML = '';
-    P.known.forEach(function(item){
-      var li = document.createElement('li');
-      li.textContent = item;
-      pfKnown.appendChild(li);
-    });
-    pfGal.innerHTML = '';
-    P.gallery.forEach(function(g){
-      var img = document.createElement('img');
-      img.src = g.src;
-      img.alt = g.alt;
-      img.loading = 'lazy';
-      pfGal.appendChild(img);
-    });
+    pfName.textContent = B.querySelector('.pf-name').textContent;
+    if (pfNum) pfNum.textContent = B.querySelector('.pf-num').textContent;
+    if (pfBarMeta) pfBarMeta.textContent = B.querySelector('.pf-meta').textContent;
+    pfRole.textContent = B.querySelector('.pf-role').textContent;
+    cloneInto(B.querySelector('.pf-story'), pfStory);
+    cloneInto(B.querySelector('.pf-known'), pfKnown);
+    cloneInto(B.querySelector('.pf-gal'), pfGal);
     if (P.video) {
       pfVideoH.hidden = false;
       pfVideo.hidden = false;
@@ -1393,17 +1444,9 @@
       pfVideo.hidden = true;
       pfVideo.innerHTML = '';
     }
-    pfActions.innerHTML = '';
-    P.socials.forEach(function(s){
-      var a = document.createElement('a');
-      a.className = 'chipbtn' + (s.primary ? ' amber' : '');
-      a.href = s.href;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = s.label;
-      pfActions.appendChild(a);
-    });
+    cloneInto(B.querySelector('.pf-actions'), pfActions);
   }
+  window.__pfRefill = function(){ if (!profile.hidden) fill(activeIndex()); };
   function openProfile(){
     if (!profile.hidden) return;
     if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
@@ -1627,6 +1670,9 @@
     } catch(e){}
     sel.addEventListener('change', function(){
       var code = sel.value, tries = 0;
+      /* if a profile is open, re-fill it once the translator has run so the
+         newly picked language applies inside the profile too */
+      setTimeout(function(){ try { if (window.__pfRefill) window.__pfRefill(); } catch(e){} }, 1600);
       if (setLang(code)) return;
       var iv = setInterval(function(){
         tries++;
