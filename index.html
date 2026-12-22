@@ -440,6 +440,71 @@
     .pf-gal img{height:120px}
     .pf-inner{padding:22px 16px 44px}
   }
+/* ==== Polish pass (Home / language / directory / lightbox / footer) ==== */
+  body{overflow-x:hidden;overflow-y:auto}
+  .nav-ctl{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .nav-artists{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:600;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+  .nav-artists:hover{color:var(--ink);background:rgba(150,195,255,.09)}
+  .home-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--amber);color:#03182b;font-weight:800;font-size:.92rem;border:1px solid var(--amber);cursor:pointer;white-space:nowrap}
+  .home-btn:hover{background:var(--amber2)}
+  .home-btn-sm{min-height:38px;padding:7px 14px;font-size:.82rem}
+  .lang-wrap{display:inline-flex;align-items:center;gap:6px;background:rgba(10,18,32,.55);border:1px solid #2c4258;border-radius:999px;padding:0 6px 0 12px;min-height:44px}
+  .lang-globe{font-size:.95rem;line-height:1}
+  .lang-select{background:transparent;border:0;color:var(--ink);font:inherit;font-size:.88rem;font-weight:700;max-width:118px;min-height:42px;cursor:pointer}
+  .lang-select option{color:#0a1220}
+  #google_translate_element{position:absolute;left:-9999px;top:0;width:2px;height:2px;overflow:hidden}
+  .goog-te-banner-frame.skiptranslate,.goog-te-banner-frame{display:none!important}
+  body{top:0!important}
+  #goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+  .goog-text-highlight{background:none!important;box-shadow:none!important}
+  .pf-main{cursor:zoom-in}
+  .pf-gal img{cursor:zoom-in}
+  .social-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;margin:0 0 34px}
+  .social-strip .ss-label{font-weight:800;letter-spacing:.04em}
+  .social-strip .ss-sub{color:var(--muted);font-size:.85rem;width:100%}
+  .soc{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:7px 13px;border-radius:999px;border:1px solid #2c4258;background:var(--bg2);color:var(--ink);text-decoration:none;font-weight:700;font-size:.88rem}
+  .soc:hover{border-color:var(--amber)}
+  .soc svg{width:18px;height:18px;flex:0 0 auto}
+  .soc .soc-count{color:var(--muted);font-weight:600;font-size:.8rem}
+  .directory{max-width:1100px;margin:0 auto;padding:54px 20px 10px}
+  .dir-h{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 6px;font-weight:800}
+  .dir-sub{color:var(--muted);margin:0 0 18px;line-height:1.55;max-width:62ch}
+  .search-wrap{margin:0 0 20px}
+  .search-input{width:100%;min-height:50px;padding:12px 16px;border-radius:12px;border:1px solid #2c4258;background:var(--bg2);color:var(--ink);font:inherit;font-size:1rem}
+  .search-input::placeholder{color:var(--muted)}
+  .search-input:focus{outline:2px solid var(--amber);outline-offset:2px}
+  .dir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+  .dir-card{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0;cursor:pointer;color:var(--ink);font:inherit}
+  .dir-card:hover{border-color:var(--amber)}
+  .dir-ph{display:block;width:100%;aspect-ratio:1/1;background-size:cover;background-position:50% 18%}
+  .dir-meta{display:flex;flex-direction:column;gap:3px;padding:11px 12px 13px}
+  .dir-name{font-weight:800;font-size:.95rem;line-height:1.25}
+  .dir-role{color:var(--amber);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .dir-line{color:var(--muted);font-size:.8rem;line-height:1.45}
+  .dir-none{color:var(--muted);padding:14px 2px}
+  .site-footer{border-top:1px solid var(--line);margin-top:44px;padding:30px 20px 38px;text-align:center}
+  .site-footer .f-brand{font-weight:800;letter-spacing:.22em}
+  .site-footer .f-about{color:var(--muted);max-width:56ch;margin:10px auto 16px;line-height:1.55}
+  .site-footer .f-socs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+  .site-footer .f-copy{color:var(--muted);font-size:.8rem}
+  .lightbox{position:fixed;inset:0;z-index:90;background:rgba(2,4,9,.95);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s ease}
+  .lightbox[hidden]{display:none}
+  .lightbox.open{opacity:1}
+  .lb-img{max-width:92vw;max-height:86svh;object-fit:contain;border-radius:10px}
+  .lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(10,18,32,.85);border:1px solid #2c4258;color:var(--ink);font-size:1.25rem;cursor:pointer;display:grid;place-items:center}
+  .lb-btn:hover{border-color:var(--amber)}
+  .lb-close{top:14px;right:14px}
+  .lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:12px;top:50%;transform:translateY(-50%)}
+  .lb-count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.85rem;font-weight:700;letter-spacing:.08em}
+  .pf-share{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  @media (max-width:560px){
+    .nav-artists{display:none}
+    .lang-select{max-width:92px}
+    .home-btn{padding:10px 14px}
+    .dir-grid{grid-template-columns:repeat(auto-fill,minmax(142px,1fr))}
+  }
+  @media (prefers-reduced-motion: reduce){.lightbox{transition:none}}
 </style>
 <noscript><style>
   .hero.pre .nav,.hero.pre .kicker,.hero.pre .ch,.hero.pre .artist-line{opacity:1;transform:none}
@@ -552,11 +617,21 @@
     <a class="brand" href="#" aria-label="Ithu Indie — home">
       <img class="logo-img" src="data:image/webp;base64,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" alt="Ithu Indie">
     </a>
-    <nav class="links" aria-label="Sections">
-      <a href="#">Stage</a>
-      <a href="#">Galleries</a>
-      <a href="#">Stories</a>
-    </nav>
+    <div class="nav-ctl">
+      <a class="nav-artists" href="#directory">Artists</a>
+      <label class="lang-wrap"><span class="lang-globe" aria-hidden="true">🌐</span><select class="lang-select notranslate" id="langSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+        <option value="ml">മലയാളം</option>
+        <option value="hi">हिन्दी</option>
+        <option value="te">తెలుగు</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="ur">اردو</option>
+        <option value="ar">العربية</option>
+      </select></label>
+      <button class="home-btn" id="homeBtn" type="button">⌂ Home</button>
+    </div>
+    <div id="google_translate_element" aria-hidden="true"></div>
   </header>
 
   <!-- Doors -->
@@ -571,6 +646,7 @@
       <div class="pf-topbar">
         <img class="pf-logo" id="pfLogo" alt="Ithu Indie">
         <span class="pf-brand">ITHU INDIE</span>
+        <button class="home-btn home-btn-sm" id="pfHomeBtn" type="button">⌂ Home</button>
         <span class="pf-bar-meta" id="pfBarMeta"></span>
       </div>
       <div class="pf-inner">
@@ -578,18 +654,56 @@
         <p class="pf-num" id="pfNum"></p>
         <h2 class="pf-name" id="pfName"></h2>
         <p class="pf-role" id="pfRole"></p>
+        <h3 class="pf-h">About</h3>
         <div class="pf-story" id="pfStory"></div>
         <h3 class="pf-h">Known for / Filmography</h3>
         <ul class="pf-known" id="pfKnown"></ul>
         <h3 class="pf-h">Gallery</h3>
         <div class="pf-gal" id="pfGal"></div>
+        <h3 class="pf-h">Follow &amp; Watch</h3>
         <div class="pf-actions" id="pfActions"></div>
+        <div class="pf-share" id="pfShare">
+          <button class="chipbtn" id="shareCopy" type="button">🔗 Copy link</button>
+          <button class="chipbtn" id="shareWa" type="button">WhatsApp ↗</button>
+          <button class="chipbtn" id="shareX" type="button">𝕏 Post ↗</button>
+        </div>
       </div>
     </div>
     <button class="pf-close" id="pfClose" type="button" aria-label="Close profile">✕</button>
   </div>
 
 </section>
+<main class="directory" id="directory">
+  <div class="social-strip" aria-label="Follow Ithu Indie">
+    <span class="ss-label">Follow Ithu Indie</span>
+    <a class="soc" href="https://www.youtube.com/@ithuindiepodcast" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.5-5.7a2.9 2.9 0 0 0-2-2C18.7 4.8 12 4.8 12 4.8s-6.7 0-8.5.5a2.9 2.9 0 0 0-2 2C1 8.15 1 12 1 12s0 3.85.5 5.7a2.9 2.9 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.9 2.9 0 0 0 2-2c.5-1.85.5-5.7.5-5.7zM9.8 15.5v-7l6 3.5z"/></svg>YouTube</a>
+    <a class="soc" href="https://www.instagram.com/ithu_indie_podcast" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram<span class="soc-count">1,671 followers</span></a>
+    <a class="soc" href="https://www.facebook.com/share/1Ch1kBovCe/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>Facebook</a>
+    <span class="ss-sub">Ithu Indie Podcast — hidden gems of the indie industry.</span>
+  </div>
+  <h2 class="dir-h">Browse All Artists</h2>
+  <p class="dir-sub">Every artist on Ithu Indie, in one place. Search by name or craft, then open a full profile — their story, known work, awards and photos.</p>
+  <div class="search-wrap"><input class="search-input" id="artistSearch" type="search" placeholder="Search artists — name, rapper, composer, director…" aria-label="Search artists"></div>
+  <div class="dir-grid" id="dirGrid"></div>
+  <p class="dir-none" id="dirNone" hidden>No artist matches that search yet.</p>
+</main>
+<footer class="site-footer">
+  <div class="f-brand">ITHU INDIE</div>
+  <p class="f-about">Ithu Indie is a home for independent artists and their stories — composers, rappers, producers, directors and performers who built their own road.</p>
+  <div class="f-socs">
+    <a class="soc" href="https://www.youtube.com/@ithuindiepodcast" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.5-5.7a2.9 2.9 0 0 0-2-2C18.7 4.8 12 4.8 12 4.8s-6.7 0-8.5.5a2.9 2.9 0 0 0-2 2C1 8.15 1 12 1 12s0 3.85.5 5.7a2.9 2.9 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.9 2.9 0 0 0 2-2c.5-1.85.5-5.7.5-5.7zM9.8 15.5v-7l6 3.5z"/></svg>YouTube</a>
+    <a class="soc" href="https://www.instagram.com/ithu_indie_podcast" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram<span class="soc-count">1,671 followers</span></a>
+    <a class="soc" href="https://www.facebook.com/share/1Ch1kBovCe/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>Facebook</a>
+  </div>
+  <div class="f-copy">© Ithu Indie. Artist photos belong to the artists and their teams.</div>
+</footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close photo">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
 
 <script>
 (function(){
@@ -970,7 +1084,7 @@
       socials: [
         {label: '▶ Watch — Tissue Paper (Trailer)', href: 'https://www.youtube.com/watch?v=JE0-1xGC4yY', primary: true},
         {label: 'Instagram — @arsh_adhik_tattoo ↗', href: 'https://www.instagram.com/arsh_adhik_tattoo'},
-        {label: '▶ Kaadhal Pesa Uravu — Song', href: 'https://www.youtube.com/watch?v=lGe6pYXTZTs'},
+        {label: '▶ Kaadhal Pesa Uravu — Song (Audio Launch)', href: 'https://www.youtube.com/watch?v=lGe6pYXTZTs'},
         {label: '▶ Visit the channel', href: 'https://www.youtube.com/@ithuindiepodcast'}
       ]
     },
@@ -1263,6 +1377,7 @@
     profile.hidden = false;
     pfScroll.scrollTop = 0;
     hero.classList.add('locked');
+    document.body.style.overflow = 'hidden';
     requestAnimationFrame(function(){ profile.classList.add('open'); });
     closeBtn.focus();
   }
@@ -1270,6 +1385,7 @@
     if (profile.hidden) return;
     profile.classList.remove('open');
     hero.classList.remove('locked');
+    document.body.style.overflow = '';
     hideTimer = setTimeout(function(){ profile.hidden = true; hideTimer = null; }, reduced ? 0 : 240);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -1279,8 +1395,198 @@
   closeBtn.addEventListener('click', closeProfile);
   pfScroll.addEventListener('click', function(e){ if (e.target === pfScroll) closeProfile(); });
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && !profile.hidden) closeProfile();
+    var lbEl = document.getElementById('lightbox');
+    if (e.key === 'Escape' && !profile.hidden && (!lbEl || lbEl.hidden)) closeProfile();
   });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Home buttons ---- */
+  function goHome(){
+    var profile = document.getElementById('profile');
+    var c = document.getElementById('pfClose');
+    if (profile && !profile.hidden && c) c.click();
+    window.scrollTo({top: 0, behavior: reduced ? 'auto' : 'smooth'});
+  }
+  var hb = document.getElementById('homeBtn');
+  if (hb) hb.addEventListener('click', goHome);
+  var phb = document.getElementById('pfHomeBtn');
+  if (phb) phb.addEventListener('click', goHome);
+
+  /* ---- Directory + search ---- */
+  var DIR = [
+    {name: "Magizhan Santhors", role: "Music Composer · Producer · Independent Artist", line: "Jaffna-born, UK-based composer who recorded with the Budapest Symphonic Orchestra.", ph: "ph-mag"},
+    {name: "CV Laksh", role: "Tamil Rapper · Composer · Songwriter", line: "Trincomalee rapper who has carried Tamil rap to 50+ live stages.", ph: "ph-cv"},
+    {name: "Paal Dabba", role: "Rapper · Singer-Songwriter · Choreographer", line: "Chennai dancer-turned-rapper behind “Kaathu Mela” and “Galatta”.", ph: "ph-paal"},
+    {name: "Sebastin Ajith", role: "Director · Actor", line: "Independent Tamil director and actor — Tissue Paper and Kaadhal Pesa Uravu.", ph: "ph-seb"},
+    {name: "Kelithee", role: "Tamil Rapper · Gana Artist", line: "Chennai gana rapper whose “Cinderella Gana” topped the city's Spotify chart.", ph: "ph-keli"},
+    {name: "Vaaheesan Rasaiya", role: "Tamil Rapper · Writer", line: "Rapper and writer; CEO of Engada Pediyal, voice of the viral “Annakili”.", ph: "ph-vaah"},
+    {name: "Ratty Adhiththan", role: "Tamil Rapper · Lyricist", line: "Tamil rapper and lyricist taking Jaffna's sound to stages worldwide.", ph: "ph-ratty"},
+    {name: "Asal Kolaar", role: "Tamil Rapper · Singer · Actor", line: "Independent rapper who stepped from his own channel onto the Vettaiyan sets.", ph: "ph-asal"},
+    {name: "Vedan", role: "Malayalam Rapper · Songwriter · Lyricist", line: "Malayalam rapper whose “Kuthanthram” won the Kerala State Film Award for Best Lyricist.", ph: "ph-vedan"},
+    {name: "ofRo", role: "Music Producer · Composer", line: "Atti Culture producer behind Therukural and a new wave of Tamil indie.", ph: "ph-ofro"},
+    {name: "Ken Royson (Durai)", role: "Rapper · Lyricist · Director", line: "Director Ken Royson — on stage and in the booth, he is Durai.", ph: "ph-dur"}
+  ];
+  var grid = document.getElementById('dirGrid');
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+  var cards = [];
+  if (grid) DIR.forEach(function(d, i){
+    var card = document.createElement('button');
+    card.className = 'dir-card';
+    card.type = 'button';
+    card.setAttribute('aria-label', 'View profile of ' + d.name);
+    card.innerHTML = '<span class="dir-ph ' + d.ph + '"></span><span class="dir-meta"><span class="dir-name"></span><span class="dir-role"></span><span class="dir-line"></span></span>';
+    card.querySelector('.dir-name').textContent = d.name;
+    card.querySelector('.dir-role').textContent = d.role;
+    card.querySelector('.dir-line').textContent = d.line;
+    card.addEventListener('click', function(){
+      if (tiles[i]) tiles[i].click();
+      window.scrollTo({top: 0, behavior: 'auto'});
+      var pb = document.getElementById('profileBtn');
+      if (pb) pb.click();
+    });
+    grid.appendChild(card);
+    cards.push(card);
+  });
+  var search = document.getElementById('artistSearch');
+  var none = document.getElementById('dirNone');
+  if (search) search.addEventListener('input', function(){
+    var q = search.value.trim().toLowerCase(), any = false;
+    DIR.forEach(function(d, i){
+      var hit = !q || (d.name + ' ' + d.role + ' ' + d.line).toLowerCase().indexOf(q) !== -1;
+      if (cards[i]) cards[i].style.display = hit ? '' : 'none';
+      if (tiles[i]) tiles[i].style.display = hit ? '' : 'none';
+      if (hit) any = true;
+    });
+    if (none) none.hidden = any;
+  });
+
+  /* ---- Share ---- */
+  function pageUrl(){ return location.href.split('#')[0]; }
+  function shareText(){
+    var n = document.getElementById('pfName');
+    return (n && n.textContent ? n.textContent : 'Ithu Indie') + ' — on Ithu Indie';
+  }
+  var sc = document.getElementById('shareCopy');
+  if (sc) sc.addEventListener('click', function(){
+    function done(){ sc.textContent = '✓ Link copied'; setTimeout(function(){ sc.textContent = '🔗 Copy link'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pageUrl()).then(done, done);
+    else { try { window.prompt('Copy this link:', pageUrl()); } catch(e){} done(); }
+  });
+  var sw = document.getElementById('shareWa');
+  if (sw) sw.addEventListener('click', function(){
+    window.open('https://wa.me/?text=' + encodeURIComponent(shareText() + ' ' + pageUrl()), '_blank', 'noopener');
+  });
+  var sx = document.getElementById('shareX');
+  if (sx) sx.addEventListener('click', function(){
+    window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText()) + '&url=' + encodeURIComponent(pageUrl()), '_blank', 'noopener');
+  });
+
+  /* ---- Lightbox ---- */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCount = document.getElementById('lbCount');
+  var lbList = [], lbIdx = 0, lbOpen = false;
+  function lbShow(){
+    var it = lbList[lbIdx];
+    if (!it) return;
+    lbImg.src = it.src;
+    lbImg.alt = it.alt || '';
+    lbCount.textContent = (lbIdx + 1) + ' / ' + lbList.length;
+  }
+  function openLb(list, idx){
+    if (!list.length) return;
+    lbList = list;
+    lbIdx = idx || 0;
+    lb.hidden = false;
+    lbOpen = true;
+    requestAnimationFrame(function(){ lb.classList.add('open'); });
+    lbShow();
+    var c = document.getElementById('lbClose');
+    if (c) c.focus();
+  }
+  function closeLb(){
+    lb.classList.remove('open');
+    lbOpen = false;
+    setTimeout(function(){ lb.hidden = true; }, reduced ? 0 : 240);
+  }
+  function lbNav(d){ lbIdx = (lbIdx + d + lbList.length) % lbList.length; lbShow(); }
+  if (lb) {
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    document.getElementById('lbPrev').addEventListener('click', function(){ lbNav(-1); });
+    document.getElementById('lbNext').addEventListener('click', function(){ lbNav(1); });
+    lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function(e){
+      if (!lbOpen) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') lbNav(-1);
+      else if (e.key === 'ArrowRight') lbNav(1);
+    });
+    var tx = null;
+    lb.addEventListener('touchstart', function(e){ tx = e.changedTouches[0].clientX; }, {passive: true});
+    lb.addEventListener('touchend', function(e){
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx;
+      tx = null;
+      if (Math.abs(dx) > 42) lbNav(dx < 0 ? 1 : -1);
+    }, {passive: true});
+  }
+  function galList(){
+    var pfGal = document.getElementById('pfGal');
+    if (!pfGal) return [];
+    return Array.prototype.slice.call(pfGal.querySelectorAll('img')).map(function(im){ return {src: im.src, alt: im.alt}; });
+  }
+  var pfGalEl = document.getElementById('pfGal');
+  if (pfGalEl) pfGalEl.addEventListener('click', function(e){
+    if (e.target.tagName !== 'IMG') return;
+    var imgs = Array.prototype.slice.call(pfGalEl.querySelectorAll('img'));
+    openLb(galList(), imgs.indexOf(e.target));
+  });
+  var pfMainEl = document.getElementById('pfMain');
+  if (pfMainEl) pfMainEl.addEventListener('click', function(){
+    var list = galList();
+    if (list.length) openLb(list, 0);
+    else openLb([{src: pfMainEl.src, alt: pfMainEl.alt}], 0);
+  });
+
+  /* ---- Google Translate (official element, custom select) ---- */
+  var sel = document.getElementById('langSelect');
+  function setLang(code){
+    var combo = document.querySelector('.goog-te-combo');
+    if (combo) {
+      combo.value = code;
+      combo.dispatchEvent(new Event('change'));
+      return true;
+    }
+    return false;
+  }
+  if (sel) {
+    try {
+      var m = document.cookie.match(/googtrans=\/en\/([a-z-]+)/);
+      if (m) sel.value = m[1];
+    } catch(e){}
+    sel.addEventListener('change', function(){
+      var code = sel.value, tries = 0;
+      if (setLang(code)) return;
+      var iv = setInterval(function(){
+        tries++;
+        if (setLang(code) || tries > 40) clearInterval(iv);
+      }, 250);
+    });
+  }
+  window.googleTranslateElementInit = function(){
+    try {
+      new google.translate.TranslateElement({pageLanguage: 'en', includedLanguages: 'en,ta,ml,hi,te,kn,ur,ar', autoDisplay: false}, 'google_translate_element');
+    } catch(e){}
+  };
+  var gs = document.createElement('script');
+  gs.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+  gs.async = true;
+  document.body.appendChild(gs);
 })();
 </script>
 </body>
