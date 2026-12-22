@@ -168,7 +168,7 @@
   :root{
     --bg:#04070d; --bg2:#0a1220; --card:#0d1626; --line:#1e2f47;
     --ink:#f2f7ff; --muted:#9db4cc; --amber:#38b6ff; --amber2:#a8dcff;
-    --stackH:284px;
+    --stackH:336px;
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -226,7 +226,7 @@
   .layer-front{z-index:3}
   .layer-front .px{display:flex;align-items:flex-end;justify-content:center;padding-bottom:var(--stackH)}
   .front-wrap{position:relative;height:min(47svh,calc(100svh - var(--stackH) - 236px));min-height:220px;--ar:.9882;will-change:transform}
-  .front-wrap.a-cv{height:min(42svh,calc(100svh - var(--stackH) - 236px));--ar:.5159}
+  .front-wrap.a-cv{height:min(42svh,calc(100svh - var(--stackH) - 236px));--ar:.6414}
   .front-wrap.a-paal{--ar:.712}
   .front-wrap.a-seb{height:min(40svh,calc(100svh - var(--stackH) - 236px));--ar:1.2903}
   .front-wrap.a-keli{--ar:.713}
@@ -235,7 +235,7 @@
   .front-wrap.a-asal{height:min(40svh,calc(100svh - var(--stackH) - 236px));--ar:.9086}
   .front-wrap.a-asal .figure{max-width:94vw}
   .front-wrap.a-vedan{--ar:1.0372}
-  .front-wrap.a-ofro{height:min(40svh,calc(100svh - var(--stackH) - 236px));--ar:.5122}
+  .front-wrap.a-ofro{height:min(40svh,calc(100svh - var(--stackH) - 236px));--ar:.6667}
   .front-wrap.a-dur{--ar:.6132}
   .front-wrap.a-seb .figure{max-width:94vw}
   .figure{display:block;height:100%;aspect-ratio:var(--ar);margin:0;padding:0;
@@ -274,6 +274,9 @@
     text-shadow:0 2px 14px rgba(0,0,0,.6)}
   .artist-line .role{color:var(--amber2);font-size:.76em;font-weight:700;
     letter-spacing:.16em;text-transform:uppercase}
+  #artistName{display:block;font-size:clamp(1.5rem,4.8vw,2.45rem);font-weight:800;
+    letter-spacing:.02em;line-height:1.12}
+  .artist-line .role{display:block;margin-top:.45em;font-size:.8rem}
   .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
   .btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 22px;
     border-radius:999px;background:var(--amber);color:#03182b;font-weight:800;
@@ -552,7 +555,7 @@
   <div class="layer layer-tiles">
     <div class="px" data-depth="26">
       <div class="bottom-stack" id="bottomStack">
-        <p class="artist-line" id="artistLine"><span id="artistName">Magizhan Santhors</span> &middot; <span class="role" id="artistRole">Music Composer · Producer · Independent Artist</span></p>
+        <p class="artist-line" id="artistLine"><span id="artistName">Magizhan Santhors</span><span class="role" id="artistRole">Music Composer · Producer · Independent Artist</span></p>
         <div class="actions">
           <button class="btn ghost" id="profileBtn" type="button">View Profile</button>
         </div>
