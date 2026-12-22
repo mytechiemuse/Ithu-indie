@@ -448,6 +448,7 @@
   .home-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--amber);color:#03182b;font-weight:800;font-size:.92rem;border:1px solid var(--amber);cursor:pointer;white-space:nowrap}
   .home-btn:hover{background:var(--amber2)}
   .home-btn-sm{min-height:38px;padding:7px 14px;font-size:.82rem}
+  .nav-clock{color:var(--muted);font-size:.78rem;font-weight:600;white-space:nowrap;letter-spacing:.02em}
   .lang-wrap{display:inline-flex;align-items:center;gap:6px;background:rgba(10,18,32,.55);border:1px solid #2c4258;border-radius:999px;padding:0 6px 0 12px;min-height:44px}
   .lang-globe{font-size:.95rem;line-height:1}
   .lang-select{background:transparent;border:0;color:var(--ink);font:inherit;font-size:.88rem;font-weight:700;max-width:118px;min-height:42px;cursor:pointer}
@@ -502,6 +503,9 @@
     .nav-artists{display:none}
     .lang-select{max-width:92px}
     .home-btn{padding:10px 14px}
+    .nav{flex-wrap:wrap}
+    .nav-clock{order:3;flex:0 0 100%;text-align:right;font-size:.72rem;margin-top:2px}
+    .layer-word .px{padding-top:max(82px,11svh)}
     .dir-grid{grid-template-columns:repeat(auto-fill,minmax(142px,1fr))}
   }
   @media (prefers-reduced-motion: reduce){.lightbox{transition:none}}
@@ -631,6 +635,7 @@
       </select></label>
       <button class="home-btn" id="homeBtn" type="button">⌂ Home</button>
     </div>
+    <span class="nav-clock notranslate" id="navClock" aria-label="Current date and time"></span>
     <div id="google_translate_element" aria-hidden="true"></div>
   </header>
 
@@ -1416,6 +1421,26 @@
   if (hb) hb.addEventListener('click', goHome);
   var phb = document.getElementById('pfHomeBtn');
   if (phb) phb.addEventListener('click', goHome);
+
+  /* ---- Live date + time (top bar; guarded write — DOM touched only when the text changes) ---- */
+  (function () {
+    var el = document.getElementById('navClock');
+    if (!el) return;
+    var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var last = '';
+    function tick() {
+      var d = new Date();
+      var h = d.getHours(), m = d.getMinutes();
+      var ap = h >= 12 ? 'PM' : 'AM';
+      h = h % 12; if (h === 0) h = 12;
+      var txt = DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear()
+        + ' · ' + h + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+      if (txt !== last) { last = txt; el.textContent = txt; }
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
 
   /* ---- Directory + search ---- */
   var DIR = [
