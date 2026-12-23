@@ -1,0 +1,17 @@
+{
+ "name": "Ithu Indie",
+ "short_name": "Ithu Indie",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#05080f",
+ "theme_color": "#38b6ff",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
