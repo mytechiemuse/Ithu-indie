@@ -637,11 +637,11 @@
   .btn:active{transform:scale(.98)}
   .btn.ghost{background:rgba(10,18,32,.55);color:var(--ink);border-color:#2c4258}
   .btn.ghost:hover{background:rgba(22,38,62,.65)}
-  .strip{display:flex;gap:20px;max-width:calc(100vw - 32px);overflow-x:auto;padding:8px 46px}
-  .stripwrap{position:relative}
-  .sarrow{position:absolute;top:28px;width:40px;height:40px;border:0;background:transparent;color:var(--amber);font-size:29px;font-weight:800;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:8;padding:0}
+  .strip{display:flex;gap:20px;flex:1;min-width:0;overflow-x:auto;padding:8px 4px}
+  .stripwrap{display:flex;align-items:flex-start}
+  .sarrow{width:40px;height:40px;border:0;background:transparent;color:var(--amber);font-size:29px;font-weight:800;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:8;padding:0}
   .sarrow.show{display:flex}
-  .sarrow.l{left:2px}.sarrow.r{right:2px}
+  .stripslot{flex:none;width:46px;display:flex;justify-content:center;padding-top:28px}
   .tile{display:flex;flex-direction:column;align-items:center;gap:7px;margin:0;padding:0;
     background:none;border:0;cursor:pointer;font:inherit;color:var(--ink);
     -webkit-tap-highlight-color:transparent}
@@ -915,7 +915,7 @@
         <div class="actions">
           <button class="btn ghost" id="profileBtn" type="button">View Profile</button>
         </div>
-        <div class="stripwrap"><div class="strip" id="strip" role="group" aria-label="Choose an artist">
+        <div class="stripwrap"><span class="stripslot"><button class="sarrow l" id="stripL" type="button" aria-label="Scroll artists left">&#8249;</button></span><div class="strip" id="strip" role="group" aria-label="Choose an artist">
           <button class="tile is-active" type="button" data-artist="0" aria-pressed="true" aria-label="Show Magizhan Santhors">
             <span class="tile-ph ph-mag"></span>
             <span class="tile-name">Magizhan Santhors</span>
@@ -1092,7 +1092,7 @@
             <span class="tile-ph ph-sujeethg"></span>
             <span class="tile-name">SujeethG</span>
           </button>
-        </div><button class="sarrow l" id="stripL" type="button" aria-label="Scroll artists left">&#8249;</button><button class="sarrow r" id="stripR" type="button" aria-label="Scroll artists right">&#8250;</button></div>
+        </div><span class="stripslot"><button class="sarrow r" id="stripR" type="button" aria-label="Scroll artists right">&#8250;</button></span></div>
         <button class="profile-link" id="profileLink" type="button">View Profile →</button>
       </div>
     </div>
