@@ -638,6 +638,10 @@
   .btn.ghost{background:rgba(10,18,32,.55);color:var(--ink);border-color:#2c4258}
   .btn.ghost:hover{background:rgba(22,38,62,.65)}
   .strip{display:flex;gap:20px;max-width:calc(100vw - 32px);overflow-x:auto;padding:8px 6px}
+  .stripwrap{position:relative}
+  .sarrow{position:absolute;top:31px;width:34px;height:34px;border-radius:50%;border:2px solid var(--amber);background:transparent;color:var(--amber);font-size:19px;font-weight:800;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:8;padding:0}
+  .sarrow.show{display:flex}
+  .sarrow.l{left:2px}.sarrow.r{right:2px}
   .tile{display:flex;flex-direction:column;align-items:center;gap:7px;margin:0;padding:0;
     background:none;border:0;cursor:pointer;font:inherit;color:var(--ink);
     -webkit-tap-highlight-color:transparent}
@@ -911,7 +915,7 @@
         <div class="actions">
           <button class="btn ghost" id="profileBtn" type="button">View Profile</button>
         </div>
-        <div class="strip" id="strip" role="group" aria-label="Choose an artist">
+        <div class="stripwrap"><div class="strip" id="strip" role="group" aria-label="Choose an artist">
           <button class="tile is-active" type="button" data-artist="0" aria-pressed="true" aria-label="Show Magizhan Santhors">
             <span class="tile-ph ph-mag"></span>
             <span class="tile-name">Magizhan Santhors</span>
@@ -1088,7 +1092,7 @@
             <span class="tile-ph ph-sujeethg"></span>
             <span class="tile-name">SujeethG</span>
           </button>
-        </div>
+        </div><button class="sarrow l" id="stripL" type="button" aria-label="Scroll artists left">&#8249;</button><button class="sarrow r" id="stripR" type="button" aria-label="Scroll artists right">&#8250;</button></div>
         <button class="profile-link" id="profileLink" type="button">View Profile →</button>
       </div>
     </div>
@@ -1808,5 +1812,9 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=
 window.addEventListener('appinstalled',function(){bar.style.display='none';pill.style.display='none'});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 })();
-</script></body>
+</script>
+<script>
+(function(){function wire(row,l,r){if(!row||!l||!r)return;function u(){var m=row.scrollWidth-row.clientWidth-2;l.classList.toggle('show',row.scrollLeft>2);r.classList.toggle('show',row.scrollLeft<m);}function pos(el){return el.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft;}function step(d){var kids=row.children,t=null,i;if(d>0){for(i=0;i<kids.length;i++){if(pos(kids[i])>row.scrollLeft+4){t=kids[i];break;}}}else{for(i=kids.length-1;i>=0;i--){if(pos(kids[i])<row.scrollLeft-4){t=kids[i];break;}}}if(t){row.scrollTo({left:pos(t)-6,behavior:'smooth'});}else{row.scrollBy({left:d*120,behavior:'smooth'});}}row.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);l.addEventListener('click',function(){step(-1);});r.addEventListener('click',function(){step(1);});u();setTimeout(u,400);}wire(document.getElementById('strip'),document.getElementById('stripL'),document.getElementById('stripR'));})();
+</script>
+</body>
 </html>
