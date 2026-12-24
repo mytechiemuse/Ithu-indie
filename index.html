@@ -620,8 +620,9 @@
   .layer-tiles{z-index:4}
   .layer-tiles .px{display:flex;align-items:flex-end;justify-content:center}
   .bottom-stack{display:flex;flex-direction:column;align-items:center;gap:9px;
+    width:100%;min-width:0;box-sizing:border-box;
     padding:0 16px 15px;pointer-events:auto;will-change:transform}
-  .artist-line{margin:0;font-size:clamp(.88rem,1.7vw,1.06rem);font-weight:700;
+  .artist-line{margin:0;width:100%;max-width:100%;box-sizing:border-box;text-align:center;font-size:clamp(.88rem,1.7vw,1.06rem);font-weight:700;
     letter-spacing:.05em;color:var(--ink);will-change:transform,opacity;
     text-shadow:0 2px 14px rgba(0,0,0,.6)}
   .artist-line .role{color:var(--amber2);font-size:.76em;font-weight:700;
